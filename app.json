@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "ملخصي",
+    "slug": "mulakhasi",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "mulakhasi",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.mulakhasi.learning",
+      "permissions": ["android.permission.CAMERA"]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      ["expo-camera", { "cameraPermission": "تحتاج ملخصي إلى الكاميرا لتصوير النصوص واستخراجها." }],
+      ["expo-image-picker", { "photosPermission": "تحتاج ملخصي إلى الوصول للصور لاستخراج النص منها." }],
+      "expo-localization"
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}
