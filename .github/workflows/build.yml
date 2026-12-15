@@ -24,9 +24,21 @@ jobs:
       - name: Generate native Android project
         run: npx expo prebuild --platform android --no-install
 
-      - name: Show Kotlin and Compose versions
+      - name: Force Kotlin 1.9.25 everywhere
+        working-directory: android
         run: |
-          grep -rn -E "kotlinVersion|kotlin_version|composeCompiler|compose-compiler|1\.5\.1[45]|1\.9\.2[45]" android --include=*.gradle --include=*.properties --include=*.toml || true
+          cat >> build.gradle << 'GRADLE'
+
+          allprojects {
+              configurations.all {
+                  resolutionStrategy.eachDependency { details ->
+                      if (details.requested.group == 'org.jetbrains.kotlin') {
+                          details.useVersion '1.9.25'
+                      }
+                  }
+              }
+          }
+          GRADLE
 
       - name: Build debug APK
         working-directory: android
