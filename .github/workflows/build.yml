@@ -24,9 +24,9 @@ jobs:
       - name: Generate native Android project
         run: npx expo prebuild --platform android --no-install
 
-      - name: Pin Kotlin version for Compose
-        working-directory: android
-        run: sed -i 's/1\.9\.24/1.9.25/g' build.gradle
+      - name: Show Kotlin and Compose versions
+        run: |
+          grep -rn -E "kotlinVersion|kotlin_version|composeCompiler|compose-compiler|1\.5\.1[45]|1\.9\.2[45]" android --include=*.gradle --include=*.properties --include=*.toml || true
 
       - name: Build debug APK
         working-directory: android
