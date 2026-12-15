@@ -9,15 +9,39 @@
     "newArchEnabled": true,
     "android": {
       "package": "com.mulakhasi.learning",
-      "permissions": ["android.permission.CAMERA"]
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "plugins": [
       "expo-router",
       "expo-sqlite",
-      ["expo-camera", { "cameraPermission": "تحتاج ملخصي إلى الكاميرا لتصوير النصوص واستخراجها." }],
-      ["expo-image-picker", { "photosPermission": "تحتاج ملخصي إلى الوصول للصور لاستخراج النص منها." }],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "تحتاج ملخصي إلى الكاميرا لتصوير النصوص واستخراجها."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "تحتاج ملخصي إلى الوصول للصور لاستخراج النص منها."
+        }
+      ],
       "expo-localization"
     ],
-    "experiments": { "typedRoutes": true }
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "554a1e8b-1e7c-45a0-af15-c679065e9056"
+      }
+    },
+    "owner": "nesmayaschool"
   }
 }
